@@ -31,6 +31,19 @@ Flags for the current state of a specific key
 + `bool IsHeld` - Is currently pressed down
 + `bool JustPressed` - Transitioned from open to pressed on the last frame
 
+# `Random`
+Static/singleton class managing randomness.
+## Methods
+### `int32_t IntRange(int32_t lowerBound, int32_t upperBound)`
+Returns a random integer between the two bounds. Bounds are inclusive.
+### `T PickItem(std::vector<T>)`
+Returns a random item from the vector.
+
+
+
+
+
+
 
 
 
