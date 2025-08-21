@@ -24,9 +24,37 @@ Returns the character at location x,y in the sprite. Requires the underneath cha
 ### `uint16_t GetWidth()`, `uint16_t GetHeight()`
 Getters for dimensions of the sprite.
 
-
-
-
+# `TThing`
+An abstract class of an 'entity' which has a location and is updated and rendered every frame.
+While instances can be created with the public constructor, they shouldn't be. All lifetime management of `TThing`s is handled by a `TRen` through the  `createThing<TThingType>` method.
+## Virtual Methods
+These methods are designed to be overriden by a class inheriting from `TThing`.
+### `void Setup()`
+Called when a `TRen` renderer is registered to an `Application`. Used to initialise a default sprite, sprite center, position, and any custom member variables in a `TThing`.
+### `void Update()`
+Called each frame betewen drawing the background and just before being drawn. Used to collect input and move the `TThing`, for example.
+## Methods
+### One-time initialisers
++ `void InitPosition(TVec<float>)` - The screen-space position
++ `void InitSprite(const char*)` - Load and initialise the sprite from a filepath
++ `void InitSpriteCenter(TVec<int>)` - The center coordinate of the sprite
+### `void SetVisibility(bool)`
+Sets the visibility flag, i.e. whether the `TThing` is drawn.
+### Getters
++ `std::string Name()` - The unique name
++ `std::unordered_set<std::string>* Tags()` - The set of tags describing how this `TThing` should behave
++ `TSprite* Sprite()` - The sprite
+### Deletion
++ `void QueueDelete()` - Set this item to be deleted at the next convenience
++ `bool MarkedForDeletion()` - Getter for the deletion flag, used to check if this should be deleted
+### Physics
++ `bool IsIntersecting(TThing* other)` - Checks for intersection against the `other` TThing
++ `bool MoveByAndCollideWith(float dx, float dy, std::string solidTag, bool collideWithScreenEdges=false)` - Moves this `TThing` by dx,dy, colliding with `TThing`s tagged with `solidTag`. Also won't move past the screen edges if `collideWithScreenEdges` is set. Returns whether the movement was interrupted by a collision.
+## Members
+### `TRen* Renderer`
+The `TRen` which 'owns' this `TThing`.
+### `TVec<float> Position`
+The screen-space position of this `TThing`.
 
 
 
