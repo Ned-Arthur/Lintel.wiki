@@ -56,6 +56,55 @@ The `TRen` which 'owns' this `TThing`.
 ### `TVec<float> Position`
 The screen-space position of this `TThing`.
 
+# `TVec`
+A template for a 2d vector.
+## Members
+### `T x, y`
+The coordinates the vector represents
+## Methods
+### `T DistanceTo(TVec<T> other)`
+The pythagorean distance to the `other` position vector.
+### `T HorizontalDistanceTo(TVec<T>)`, `T VerticalDistanceTo(TVec<T>)`
+The respective distances in horizontal or vertical coordinates between this and the other vector.
+
+# `TRen`
+The core of the terminal renderer, handles draw calls, input gathering for this render pipeline, and the `TThing` entity system.
+## Static Methods
+### `void GetConsoleSize(int* x, int* y)`
+Populates the values at x and y with the width and height of the terminal we are rendering to.
+## Members
+### `std::list<TThing*> Things`
+A dynamic list of `TThings` that exist for this renderer.
+## Methods
+### `T* CreateThing(std::string name="", std::unordered_set<std::string> tags={})`
+Creates and registers a `TThing` that will exist for this renderer.
+### `TThing* GetThingByName(std::string name)`
+Get a single thing by its unique name.
+### `std::vector<TThing*> GetThingsWithTag(std::string tag)`
+Get all things with a specific tag.
+### `void QuitApp()`
+Set the Application to quit/close on the next frame.
+### `void SetTitle(const char*)`
+Set the title of the terminal window/tab we're running in.
+### `void SetBackgroundCharacter(TChar)`
+Set a single character to clear the background to each frame.
+### `void SetBackgroundSprite(std::string)`
+Set a sprite to tile the background (by filepath).
+### `int GetWidth()`, `int GetHeight()`
+Getters for the width and height (in characters) of the terminal we're rendering to.
+### Drawing Methods
++ `FillBufferWithCharacter(TChar)` - flush the entire screen to a single character
++ `DrawString(const char* message, TChar templateCharacter, int32_t x, int32_t y)` - draw a string using the formatting of a template character
++ `DrawString(const char* msg, TermColour foregroundColour, TermColour backgroundColour, int32_t x, int32_t y)` - draw a string using explicit foreground and background colours
++ `DrawSprite(TSprite sprite, int32_t x, int32_t y)` - Draw a sprite at coordinates
++ `DrawCharacter(TChar character, int32_t x, int32_t y)` - Draw a single character to the screen
+
+
+
+
+
+
+
 
 
 
